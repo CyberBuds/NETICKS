@@ -5,6 +5,7 @@ import { CheckCircle2, Printer, Trash2, XCircle } from "lucide-react";
 import { Drawer } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { NeticksFullLogo } from "@/components/shared/neticks-logo";
 import type { DocStatus } from "@/lib/types/erp";
 
 export interface DetailField {
@@ -82,6 +83,7 @@ export function RecordDrawer({
       {/* Printable document header */}
       <div className="mb-5 flex items-start justify-between border-b border-[var(--border)] pb-4">
         <div>
+          <NeticksFullLogo className="mb-2 h-8 dark:rounded-md dark:bg-white dark:px-2 dark:py-0.5" />
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
             {companyName || "NETICKS — A product by CyberBuds"}
           </p>
