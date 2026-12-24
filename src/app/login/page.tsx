@@ -73,49 +73,60 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#f4f1fb] flex flex-col lg:flex-row">
-      {/* Full-canvas layered dark obsidian + flowing pink/purple wave backdrop (Desktop) */}
-      <div className="pointer-events-none absolute inset-0 hidden lg:block">
-        {/* Right subtle soft lavender base */}
+    <div className="relative min-h-screen overflow-hidden bg-[#f6f4fc] flex flex-col lg:flex-row">
+      {/* Full-canvas layered obsidian + sweeping pink/purple ribbon backdrop (Desktop) */}
+      <div className="pointer-events-none absolute inset-0 hidden lg:block overflow-hidden">
+        {/* Soft lavender-white right background */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 82% 20%, #ffffff 0%, #f3effd 55%, #eae3fb 100%)",
+              "radial-gradient(circle at 84% 16%, #ffffff 0%, #f6f3fd 54%, #ece5fc 100%)",
           }}
         />
 
-        {/* Subtle right bottom purple ambient glow behind floating card */}
+        {/* Soft diffused purple-pink glow beneath the right floating card */}
         <div
-          className="absolute -bottom-32 left-[35%] h-[520px] w-[520px] rounded-full opacity-55 blur-3xl"
+          className="absolute -bottom-24 right-[10%] h-[360px] w-[540px] rounded-full opacity-50 blur-3xl"
           style={{
             background:
-              "radial-gradient(circle, rgba(168,85,247,0.45) 0%, rgba(236,72,153,0.22) 45%, transparent 72%)",
+              "radial-gradient(ellipse at center, rgba(147,51,234,0.42) 0%, rgba(236,72,153,0.22) 50%, transparent 78%)",
           }}
         />
 
-        {/* Deep obsidian left hero half + faint grid */}
         <svg
           viewBox="0 0 1440 900"
           preserveAspectRatio="none"
           className="absolute inset-0 h-full w-full"
         >
           <defs>
-            <linearGradient id="wave-pink-purple" x1="560" y1="0" x2="920" y2="900" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#d93b78" />
-              <stop offset="45%" stopColor="#a834c8" />
+            <linearGradient id="ntk-obsidian" x1="0" y1="0" x2="760" y2="900" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0f0f15" />
+              <stop offset="70%" stopColor="#121118" />
+              <stop offset="100%" stopColor="#181224" />
+            </linearGradient>
+            <linearGradient id="ntk-ribbon-pink" x1="560" y1="0" x2="880" y2="900" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#ec3878" />
+              <stop offset="35%" stopColor="#c026d3" />
+              <stop offset="75%" stopColor="#6d28d9" />
+              <stop offset="100%" stopColor="#3b0764" />
+            </linearGradient>
+            <linearGradient id="ntk-ribbon-violet" x1="680" y1="0" x2="1040" y2="900" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#a78bfa" />
+              <stop offset="45%" stopColor="#7c3aed" />
               <stop offset="100%" stopColor="#4c1d95" />
             </linearGradient>
-            <linearGradient id="wave-violet-soft" x1="720" y1="0" x2="1080" y2="900" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.9" />
-              <stop offset="50%" stopColor="#7c3aed" stopOpacity="0.85" />
-              <stop offset="100%" stopColor="#2e1065" stopOpacity="0.92" />
+            <linearGradient id="ntk-lavender-crescent" x1="760" y1="0" x2="1020" y2="860" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#f8f6ff" />
+              <stop offset="65%" stopColor="#f2ecfe" />
+              <stop offset="100%" stopColor="#e5d9fb" />
             </linearGradient>
-            <linearGradient id="wave-lavender" x1="700" y1="0" x2="1120" y2="900" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#f5f3ff" />
-              <stop offset="100%" stopColor="#e9d5ff" stopOpacity="0.65" />
+            <linearGradient id="ntk-bottom-glow" x1="560" y1="900" x2="1440" y2="620" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#a833c7" stopOpacity="0.65" />
+              <stop offset="45%" stopColor="#7c3aed" stopOpacity="0.45" />
+              <stop offset="100%" stopColor="#e9d5ff" stopOpacity="0.15" />
             </linearGradient>
-            <pattern id="dark-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+            <pattern id="ntk-grid" width="44" height="44" patternUnits="userSpaceOnUse">
               <path
                 d="M 44 0 L 0 0 0 44"
                 fill="none"
@@ -123,55 +134,71 @@ export default function LoginPage() {
                 strokeWidth="1"
               />
             </pattern>
-            <linearGradient id="hero-obsidian" x1="0" y1="0" x2="860" y2="900" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#0f0f15" />
-              <stop offset="65%" stopColor="#121118" />
-              <stop offset="100%" stopColor="#181224" />
-            </linearGradient>
           </defs>
 
-          {/* Back lavender ribbon */}
+          {/* 1. Soft bottom-right flowing purple ambient wave */}
           <path
-            d="M 650 0 C 890 120, 740 310, 860 520 C 960 695, 1140 770, 1210 900 L 0 900 L 0 0 Z"
-            fill="url(#wave-lavender)"
+            d="M 600 900 C 860 760, 1140 770, 1440 600 L 1440 900 Z"
+            fill="url(#ntk-bottom-glow)"
           />
 
-          {/* Soft violet wave */}
+          {/* 2. Dark obsidian base extending beneath the pink/violet ribbons */}
           <path
-            d="M 620 0 C 855 110, 700 320, 815 540 C 905 710, 1085 785, 1165 900 L 0 900 L 0 0 Z"
-            fill="url(#wave-violet-soft)"
+            d="M 0 0 L 820 0 L 940 900 L 0 900 Z"
+            fill="url(#ntk-obsidian)"
           />
 
-          {/* Vibrant pink-to-purple mid wave */}
+          {/* 3. Vibrant pink-magenta sweeping ribbon (smooth top-to-bottom curve) */}
           <path
-            d="M 595 0 C 785 115, 645 340, 760 560 C 845 725, 1005 795, 1060 900 L 0 900 L 0 0 Z"
-            fill="url(#wave-pink-purple)"
+            d="M 555 0 L 720 0 C 660 155, 675 335, 735 510 C 790 670, 865 805, 965 900 L 775 900 C 725 785, 665 630, 620 465 C 575 295, 550 140, 555 0 Z"
+            fill="url(#ntk-ribbon-pink)"
           />
 
-          {/* Deep dark charcoal diagonal sweep */}
+          {/* 4. Secondary soft violet ribbon seamlessly flanking the pink band */}
           <path
-            d="M 0 0 L 580 0 C 660 190, 735 390, 825 605 C 885 745, 950 830, 985 900 L 0 900 Z"
-            fill="url(#hero-obsidian)"
+            d="M 690 0 L 940 0 C 875 155, 795 325, 830 495 C 875 675, 975 805, 1185 900 L 905 900 C 815 780, 740 625, 700 455 C 660 285, 655 135, 690 0 Z"
+            fill="url(#ntk-ribbon-violet)"
           />
 
-          {/* Faint architectural grid overlay on dark side */}
+          {/* 5. Crisp smooth lavender-white crescent sweeping gracefully behind the white card */}
           <path
-            d="M 0 0 L 580 0 C 660 190, 735 390, 825 605 C 885 745, 950 830, 985 900 L 0 900 Z"
-            fill="url(#dark-grid)"
+            d="M 885 0 L 1440 0 L 1440 725 C 1275 845, 1020 875, 880 730 C 745 590, 725 350, 790 165 C 818 85, 850 32, 885 0 Z"
+            fill="url(#ntk-lavender-crescent)"
+          />
+
+          {/* 6. Crisp high-contrast obsidian left diagonal panel */}
+          <path
+            d="M 0 0 L 570 0 C 598 155, 635 315, 695 475 C 755 635, 815 775, 865 900 L 0 900 Z"
+            fill="url(#ntk-obsidian)"
+          />
+
+          {/* 7. Subtle architectural grid on obsidian hero only */}
+          <path
+            d="M 0 0 L 570 0 C 598 155, 635 315, 695 475 C 755 635, 815 775, 865 900 L 0 900 Z"
+            fill="url(#ntk-grid)"
+          />
+
+          {/* 8. Continuous delicate pink-violet seam along the obsidian curve */}
+          <path
+            d="M 570 0 C 598 155, 635 315, 695 475 C 755 635, 815 775, 865 900"
+            stroke="#f472b6"
+            strokeWidth="1.25"
+            strokeOpacity="0.32"
+            fill="none"
           />
         </svg>
       </div>
 
       {/* Left Brand Showcase Panel */}
-      <section className="relative z-10 flex flex-col justify-between bg-[#0f0f15] lg:bg-transparent px-7 py-9 sm:px-11 lg:w-[54%] xl:w-[55%] lg:px-14 lg:py-11 text-white">
+      <section className="relative z-10 flex flex-col justify-between bg-[#0f0f15] lg:bg-transparent px-7 py-9 sm:px-11 lg:w-[50%] xl:w-[52%] lg:px-14 lg:py-11 text-white">
         {/* Top Logo Row */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <NeticksMark size="lg" />
+          <div className="flex items-center gap-2">
+            <NeticksMark size="lg" className="h-14 -ml-2" />
             <div className="leading-tight">
-              <p className="text-xl sm:text-2xl font-extrabold tracking-[0.06em] text-white flex items-start">
+              <p className="text-2xl font-extrabold tracking-[0.05em] text-white whitespace-nowrap">
                 {BRAND.productName}
-                <sup className="ml-0.5 text-[10px] font-semibold text-slate-300">®</sup>
+                <sup className="ml-0.5 text-[11px] font-medium text-slate-300 align-super">®</sup>
               </p>
               <p className="text-xs font-medium text-slate-300">
                 {BRAND.attribution}
@@ -191,9 +218,9 @@ export default function LoginPage() {
         </div>
 
         {/* Hero Copy */}
-        <div className="my-10 lg:my-0 max-w-lg space-y-5">
+        <div className="my-10 lg:my-0 max-w-[490px] space-y-5">
           {/* Gradient-outlined badge */}
-          <div className="inline-flex rounded-full p-[1px] bg-gradient-to-r from-[#ff4b86]/70 via-[#c039e6]/70 to-[#7c3aed]/70">
+          <div className="inline-flex rounded-full p-[1px] bg-gradient-to-r from-[#ff4b86]/75 via-[#c039e6]/75 to-[#7c3aed]/75">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#161221] px-4 py-1.5 text-xs font-medium text-slate-100">
               <Sparkles className="h-3.5 w-3.5 text-[#f472b6]" />
               {BRAND.subtitle}
@@ -202,7 +229,7 @@ export default function LoginPage() {
 
           {/* Gradient Hero Heading */}
           <h1
-            className="text-4xl sm:text-5xl xl:text-[54px] font-bold tracking-tight leading-[1.08] bg-clip-text text-transparent"
+            className="text-4xl sm:text-5xl xl:text-[52px] font-bold tracking-tight leading-[1.08] bg-clip-text text-transparent"
             style={{
               backgroundImage:
                 "linear-gradient(95deg, #ff5492 0%, #e062d9 48%, #a78bfa 100%)",
@@ -211,7 +238,7 @@ export default function LoginPage() {
             {BRAND.tagline}
           </h1>
 
-          <p className="text-[15px] leading-relaxed text-slate-200/90 max-w-[460px]">
+          <p className="text-[14.5px] leading-relaxed text-slate-200/90 max-w-[450px]">
             Unify finance, sales, procurement, inventory, manufacturing, HR, projects,
             and customer support inside one fast, intuitive platform built for modern teams.
           </p>
@@ -229,7 +256,7 @@ export default function LoginPage() {
           </ul>
 
           {/* 3 Metric Cards */}
-          <div className="grid grid-cols-3 gap-3 pt-4 max-w-md">
+          <div className="grid grid-cols-3 gap-3 pt-4 max-w-[430px]">
             {[
               { value: "11", label: "Business Modules" },
               { value: "75+", label: "Ready Views" },
@@ -237,7 +264,7 @@ export default function LoginPage() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl border border-pink-400/35 bg-[#15121d]/80 px-3.5 py-3.5 backdrop-blur-sm shadow-[0_8px_24px_-12px_rgba(236,72,153,0.35)]"
+                className="rounded-xl border border-pink-400/35 bg-[#15121d]/85 px-3.5 py-3.5 backdrop-blur-sm shadow-[0_8px_24px_-12px_rgba(236,72,153,0.35)]"
               >
                 <p className="text-xl sm:text-2xl font-bold tabular-nums text-white leading-none">
                   {stat.value}
@@ -251,18 +278,17 @@ export default function LoginPage() {
         </div>
 
         {/* Left Footer with gradient hairline */}
-        <div className="hidden lg:block max-w-xl">
+        <div className="hidden lg:block max-w-[520px]">
           <div
-            className="mb-4 h-px w-full opacity-60"
+            className="mb-4 h-px w-full opacity-70"
             style={{
               background:
-                "linear-gradient(90deg, #ff4b86 0%, #c039e6 50%, rgba(124,58,237,0.15) 100%)",
+                "linear-gradient(90deg, #ff4b86 0%, #c039e6 55%, rgba(124,58,237,0.12) 100%)",
             }}
           />
           <div className="flex items-center justify-between text-xs text-slate-300">
             <span>
-              {BRAND.attribution.replace("CyberBuds", "")}
-              <strong className="text-white font-semibold">CyberBuds</strong>
+              A product by <strong className="text-white font-semibold">CyberBuds</strong>
             </span>
             <a
               href={BRAND.websiteUrl}
@@ -278,20 +304,20 @@ export default function LoginPage() {
       </section>
 
       {/* Right Floating Sign-In Card */}
-      <section className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 py-10 sm:px-10 lg:w-[46%] xl:w-[45%]">
+      <section className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 py-10 sm:px-10 lg:w-[50%] xl:w-[48%]">
         {/* Top-Right Website Pill */}
         <a
           href={BRAND.websiteUrl}
           target="_blank"
           rel="noreferrer"
-          className="hidden lg:inline-flex absolute right-8 top-7 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/90 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-sm transition-colors hover:border-purple-300 hover:text-purple-700"
+          className="hidden lg:inline-flex absolute right-8 top-7 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-sm transition-colors hover:border-purple-300 hover:text-purple-700"
         >
           <Globe className="h-3.5 w-3.5 text-slate-500" />
           {BRAND.website}
         </a>
 
         {/* Floating White Card */}
-        <div className="w-full max-w-[440px] rounded-[28px] border border-white/80 bg-white/95 p-8 sm:p-10 shadow-[0_28px_70px_-20px_rgba(91,33,182,0.18)] backdrop-blur-md animate-page-in">
+        <div className="w-full max-w-[430px] rounded-[28px] border border-white bg-white p-8 sm:p-10 shadow-[0_30px_70px_-20px_rgba(91,33,182,0.2)] animate-page-in">
           <div className="space-y-1.5">
             <h2 className="text-3xl font-bold tracking-tight text-slate-950">
               Welcome back
