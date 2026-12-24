@@ -73,7 +73,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#f5f2fc] flex flex-col lg:flex-row">
+    <div className="relative min-h-dvh lg:h-dvh overflow-x-hidden lg:overflow-hidden bg-[#f5f2fc] flex flex-col lg:flex-row">
       {/* Full-canvas exact organic wave backdrop matching NETICKS mockup (Desktop) */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block overflow-hidden">
         {/* Soft lavender-white right background */}
@@ -196,17 +196,17 @@ export default function LoginPage() {
       </div>
 
       {/* Left Brand Showcase Panel */}
-      <section className="relative z-10 flex flex-col justify-between bg-[#0f0f14] lg:bg-transparent px-7 py-8 sm:px-11 lg:w-[56%] xl:w-[56%] lg:px-12 xl:px-14 lg:py-10 text-white">
+      <section className="relative z-10 flex flex-col justify-between bg-[#0f0f14] lg:bg-transparent px-7 py-6 sm:px-11 lg:w-[56%] xl:w-[56%] lg:px-11 xl:px-14 lg:py-6 xl:py-9 text-white">
         {/* Top Logo Row */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between shrink-0">
           <div className="flex items-center gap-1.5">
-            <NeticksMark size="lg" className="h-[52px] -ml-2.5" />
+            <NeticksMark size="lg" className="h-[46px] xl:h-[52px] -ml-2.5" />
             <div className="leading-[1.08]">
-              <p className="text-[26px] font-extrabold tracking-[0.04em] text-white whitespace-nowrap">
+              <p className="text-[23px] xl:text-[26px] font-extrabold tracking-[0.04em] text-white whitespace-nowrap">
                 {BRAND.productName}
                 <sup className="ml-0.5 text-[11px] font-semibold text-slate-200 align-super">®</sup>
               </p>
-              <p className="text-[12.5px] font-medium text-slate-200/90 mt-0.5">
+              <p className="text-[11.5px] xl:text-[12.5px] font-medium text-slate-200/90 mt-0.5">
                 {BRAND.attribution}
               </p>
             </div>
@@ -224,10 +224,10 @@ export default function LoginPage() {
         </div>
 
         {/* Hero Copy */}
-        <div className="my-10 lg:my-0 max-w-[540px] space-y-5">
+        <div className="my-6 lg:my-0 max-w-[540px] space-y-3.5 xl:space-y-5">
           {/* Gradient-outlined badge */}
           <div className="inline-flex rounded-full p-[1px] bg-gradient-to-r from-[#ff4b86]/75 via-[#c039e6]/70 to-[#7c3aed]/75">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#17121f] px-4 py-1.5 text-[12.5px] font-medium text-slate-100">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#17121f] px-3.5 py-1 xl:px-4 xl:py-1.5 text-[11.5px] xl:text-[12.5px] font-medium text-slate-100">
               <Sparkles className="h-3.5 w-3.5 text-[#f472b6]" />
               {BRAND.subtitle}
             </div>
@@ -235,7 +235,7 @@ export default function LoginPage() {
 
           {/* Gradient Hero Heading */}
           <h1
-            className="text-4xl sm:text-5xl xl:text-[54px] font-bold tracking-tight leading-[1.06] bg-clip-text text-transparent"
+            className="text-3xl sm:text-4xl xl:text-[52px] font-bold tracking-tight leading-[1.06] bg-clip-text text-transparent"
             style={{
               backgroundImage:
                 "linear-gradient(95deg, #ff5492 0%, #e062d9 46%, #a78bfa 100%)",
@@ -244,17 +244,17 @@ export default function LoginPage() {
             {BRAND.tagline}
           </h1>
 
-          <p className="text-[15px] leading-relaxed text-slate-200/90 max-w-[495px]">
+          <p className="text-[13.5px] xl:text-[15px] leading-relaxed text-slate-200/90 max-w-[495px]">
             Unify finance, sales, procurement, inventory, manufacturing, HR, projects,
             and customer support inside one fast, intuitive platform built for modern teams.
           </p>
 
           {/* Feature Checklist */}
-          <ul className="space-y-3 pt-1.5">
+          <ul className="space-y-2 xl:space-y-3 pt-0.5 xl:pt-1.5">
             {HIGHLIGHTS.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-3.5 text-[14.5px] text-slate-100">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-pink-400/55 bg-pink-500/[0.08] text-pink-300 shadow-[0_0_16px_-4px_rgba(236,72,153,0.45)]">
-                  <Icon className="h-4.5 w-4.5" />
+              <li key={label} className="flex items-center gap-3 text-[13px] xl:text-[14.5px] text-slate-100">
+                <span className="flex h-8 w-8 xl:h-9 xl:w-9 shrink-0 items-center justify-center rounded-xl border border-pink-400/55 bg-pink-500/[0.08] text-pink-300 shadow-[0_0_16px_-4px_rgba(236,72,153,0.45)]">
+                  <Icon className="h-4 w-4 xl:h-4.5 xl:w-4.5" />
                 </span>
                 <span>{label}</span>
               </li>
@@ -262,7 +262,7 @@ export default function LoginPage() {
           </ul>
 
           {/* 3 Metric Cards */}
-          <div className="grid grid-cols-3 gap-3.5 pt-4 max-w-[540px]">
+          <div className="grid grid-cols-3 gap-3 pt-2 xl:pt-4 max-w-[520px]">
             {[
               { value: "11", label: "Business Modules" },
               { value: "75+", label: "Ready Views" },
@@ -270,12 +270,12 @@ export default function LoginPage() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl border border-pink-400/40 bg-[#14111c]/80 px-4 py-4 backdrop-blur-sm shadow-[0_8px_24px_-12px_rgba(236,72,153,0.35)]"
+                className="rounded-xl border border-pink-400/40 bg-[#14111c]/80 px-3.5 py-2.5 xl:px-4 xl:py-3.5 backdrop-blur-sm shadow-[0_8px_24px_-12px_rgba(236,72,153,0.35)]"
               >
-                <p className="text-2xl font-bold tabular-nums text-white leading-none">
+                <p className="text-xl xl:text-2xl font-bold tabular-nums text-white leading-none">
                   {stat.value}
                 </p>
-                <p className="mt-1.5 text-xs text-slate-300 truncate">
+                <p className="mt-1 xl:mt-1.5 text-[11px] xl:text-xs text-slate-300 truncate">
                   {stat.label}
                 </p>
               </div>
@@ -284,15 +284,15 @@ export default function LoginPage() {
         </div>
 
         {/* Left Footer with full gradient hairline */}
-        <div className="hidden lg:block max-w-[700px]">
+        <div className="hidden lg:block max-w-[700px] shrink-0">
           <div
-            className="mb-4 h-px w-full opacity-75"
+            className="mb-3 h-px w-full opacity-75"
             style={{
               background:
                 "linear-gradient(90deg, #ff4b86 0%, #c039e6 55%, rgba(168,85,247,0.3) 100%)",
             }}
           />
-          <div className="flex items-center justify-between text-[13px] text-slate-300">
+          <div className="flex items-center justify-between text-[12.5px] text-slate-300">
             <span>
               A product by <strong className="text-white font-semibold">CyberBuds</strong>
             </span>
@@ -309,40 +309,40 @@ export default function LoginPage() {
         </div>
       </section>
 
-      {/* Right Floating Sign-In Card — wider & anchored right like mockup */}
-      <section className="relative z-10 flex flex-1 flex-col items-center lg:items-end justify-center px-5 py-10 sm:px-10 lg:pr-10 xl:pr-12 lg:pl-2 lg:w-[44%] xl:w-[44%]">
+      {/* Right Floating Sign-In Card — fits cleanly within 100dvh */}
+      <section className="relative z-10 flex flex-1 flex-col items-center lg:items-end justify-center px-5 py-6 sm:px-10 lg:pr-10 xl:pr-12 lg:pl-2 lg:py-4 lg:w-[44%] xl:w-[44%]">
         {/* Top-Right Website Pill */}
         <a
           href={BRAND.websiteUrl}
           target="_blank"
           rel="noreferrer"
-          className="hidden lg:inline-flex absolute right-8 xl:right-12 top-8 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-4 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-sm transition-colors hover:border-purple-300 hover:text-purple-700"
+          className="hidden lg:inline-flex absolute right-8 xl:right-12 top-5 xl:top-7 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-sm transition-colors hover:border-purple-300 hover:text-purple-700"
         >
           <Globe className="h-3.5 w-3.5 text-slate-500" />
           {BRAND.website}
         </a>
 
         {/* Floating White Card */}
-        <div className="w-full max-w-[500px] lg:mt-14 rounded-[28px] border border-white bg-white px-8 py-9 sm:px-12 sm:py-11 shadow-[0_32px_80px_-24px_rgba(91,33,182,0.18)] animate-page-in">
-          <div className="space-y-1.5">
-            <h2 className="text-3xl sm:text-[34px] font-bold tracking-tight text-slate-950">
+        <div className="w-full max-w-[490px] lg:mt-6 rounded-[24px] xl:rounded-[28px] border border-white bg-white px-7 py-6 sm:px-9 sm:py-7 xl:px-11 xl:py-9 shadow-[0_32px_80px_-24px_rgba(91,33,182,0.18)] animate-page-in">
+          <div className="space-y-1">
+            <h2 className="text-2xl sm:text-[28px] xl:text-[32px] font-bold tracking-tight text-slate-950">
               Welcome back
             </h2>
-            <p className="text-sm text-slate-500">
+            <p className="text-xs sm:text-sm text-slate-500">
               Sign in to access your {BRAND.productName} workspace.
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          <form onSubmit={handleSubmit} className="mt-5 xl:mt-7 space-y-3.5 xl:space-y-4">
             <div>
               <label
                 htmlFor="login-email"
-                className="mb-1.5 block text-xs font-semibold text-slate-700"
+                className="mb-1 block text-xs font-semibold text-slate-700"
               >
                 Work Email
               </label>
               <div className="relative">
-                <Mail className="pointer-events-none absolute left-3.5 top-3.5 h-4.5 w-4.5 text-slate-400" />
+                <Mail className="pointer-events-none absolute left-3.5 top-3 xl:top-3.5 h-4 w-4 xl:h-4.5 xl:w-4.5 text-slate-400" />
                 <input
                   id="login-email"
                   type="email"
@@ -351,13 +351,13 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-purple-500 focus:outline-none focus:ring-3 focus:ring-purple-500/15"
+                  className="h-10.5 xl:h-11.5 w-full rounded-xl border border-slate-200 bg-white pl-10.5 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-purple-500 focus:outline-none focus:ring-3 focus:ring-purple-500/15"
                 />
               </div>
             </div>
 
             <div>
-              <div className="mb-1.5 flex items-center justify-between">
+              <div className="mb-1 flex items-center justify-between">
                 <label
                   htmlFor="login-password"
                   className="block text-xs font-semibold text-slate-700"
@@ -379,7 +379,7 @@ export default function LoginPage() {
                 </button>
               </div>
               <div className="relative">
-                <Lock className="pointer-events-none absolute left-3.5 top-3.5 h-4.5 w-4.5 text-slate-400" />
+                <Lock className="pointer-events-none absolute left-3.5 top-3 xl:top-3.5 h-4 w-4 xl:h-4.5 xl:w-4.5 text-slate-400" />
                 <input
                   id="login-password"
                   type={showPassword ? "text" : "password"}
@@ -388,13 +388,13 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-purple-500 focus:outline-none focus:ring-3 focus:ring-purple-500/15"
+                  className="h-10.5 xl:h-11.5 w-full rounded-xl border border-slate-200 bg-white pl-10.5 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-purple-500 focus:outline-none focus:ring-3 focus:ring-purple-500/15"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((s) => !s)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-2.5 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
+                  className="absolute right-3 top-2 xl:top-2.5 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="h-4 w-4" />
@@ -427,7 +427,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading || demoLoading}
-              className="mt-2 inline-flex h-12.5 w-full items-center justify-center gap-2 rounded-xl text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(192,38,211,0.65)] transition-all hover:brightness-105 hover:shadow-[0_16px_32px_-10px_rgba(192,38,211,0.8)] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              className="mt-1 inline-flex h-11 xl:h-12 w-full items-center justify-center gap-2 rounded-xl text-sm xl:text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(192,38,211,0.65)] transition-all hover:brightness-105 hover:shadow-[0_16px_32px_-10px_rgba(192,38,211,0.8)] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
               style={{
                 background:
                   "linear-gradient(90deg, #ee3a7d 0%, #a833c7 52%, #6b21a8 100%)",
@@ -439,7 +439,7 @@ export default function LoginPage() {
           </form>
 
           {/* Divider */}
-          <div className="my-6 flex items-center gap-3">
+          <div className="my-4 xl:my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-slate-200" />
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               OR
@@ -452,14 +452,14 @@ export default function LoginPage() {
             type="button"
             disabled={loading || demoLoading}
             onClick={() => void performSignIn("admin@neticks.in", "demo-password", true)}
-            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-purple-300 hover:bg-purple-50/50 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+            className="inline-flex h-10.5 xl:h-11.5 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-purple-300 hover:bg-purple-50/50 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
           >
             <Sparkles className="h-4 w-4 text-[#d946ef]" />
             <span>{demoLoading ? "Launching demo..." : "Explore Demo Workspace"}</span>
           </button>
 
           {/* Card Footer */}
-          <p className="mt-8 text-center text-xs text-slate-500">
+          <p className="mt-5 xl:mt-6 text-center text-[11px] text-slate-500">
             © {new Date().getFullYear()}{" "}
             <strong className="font-bold text-slate-800">{BRAND.productName}</strong>
             {" • "}
