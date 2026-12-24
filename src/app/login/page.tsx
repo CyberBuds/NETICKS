@@ -73,24 +73,15 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#f6f4fc] flex flex-col lg:flex-row">
-      {/* Full-canvas layered obsidian + sweeping pink/purple ribbon backdrop (Desktop) */}
+    <div className="relative min-h-screen overflow-hidden bg-[#f5f2fc] flex flex-col lg:flex-row">
+      {/* Full-canvas exact organic wave backdrop matching NETICKS mockup (Desktop) */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block overflow-hidden">
         {/* Soft lavender-white right background */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 84% 16%, #ffffff 0%, #f6f3fd 54%, #ece5fc 100%)",
-          }}
-        />
-
-        {/* Soft diffused purple-pink glow beneath the right floating card */}
-        <div
-          className="absolute -bottom-24 right-[10%] h-[360px] w-[540px] rounded-full opacity-50 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, rgba(147,51,234,0.42) 0%, rgba(236,72,153,0.22) 50%, transparent 78%)",
+              "radial-gradient(ellipse at 92% 10%, #ffffff 0%, #f5f1fe 52%, #e9e0fb 100%)",
           }}
         />
 
@@ -100,107 +91,122 @@ export default function LoginPage() {
           className="absolute inset-0 h-full w-full"
         >
           <defs>
-            <linearGradient id="ntk-obsidian" x1="0" y1="0" x2="760" y2="900" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#0f0f15" />
-              <stop offset="70%" stopColor="#121118" />
-              <stop offset="100%" stopColor="#181224" />
+            {/* Dark obsidian charcoal gradient for left hero */}
+            <linearGradient id="m-obsidian" x1="0" y1="0" x2="720" y2="900" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#0f0f14" />
+              <stop offset="72%" stopColor="#121118" />
+              <stop offset="100%" stopColor="#191323" />
             </linearGradient>
-            <linearGradient id="ntk-ribbon-pink" x1="560" y1="0" x2="880" y2="900" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#ec3878" />
-              <stop offset="35%" stopColor="#c026d3" />
-              <stop offset="75%" stopColor="#6d28d9" />
-              <stop offset="100%" stopColor="#3b0764" />
-            </linearGradient>
-            <linearGradient id="ntk-ribbon-violet" x1="680" y1="0" x2="1040" y2="900" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#a78bfa" />
-              <stop offset="45%" stopColor="#7c3aed" />
-              <stop offset="100%" stopColor="#4c1d95" />
-            </linearGradient>
-            <linearGradient id="ntk-lavender-crescent" x1="760" y1="0" x2="1020" y2="860" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#f8f6ff" />
-              <stop offset="65%" stopColor="#f2ecfe" />
-              <stop offset="100%" stopColor="#e5d9fb" />
-            </linearGradient>
-            <linearGradient id="ntk-bottom-glow" x1="560" y1="900" x2="1440" y2="620" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#a833c7" stopOpacity="0.65" />
-              <stop offset="45%" stopColor="#7c3aed" stopOpacity="0.45" />
-              <stop offset="100%" stopColor="#e9d5ff" stopOpacity="0.15" />
-            </linearGradient>
-            <pattern id="ntk-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+
+            {/* Subtle dark architectural grid */}
+            <pattern id="m-grid" width="46" height="46" patternUnits="userSpaceOnUse">
               <path
-                d="M 44 0 L 0 0 0 44"
+                d="M 46 0 L 0 0 0 46"
                 fill="none"
-                stroke="rgba(255,255,255,0.04)"
+                stroke="rgba(255,255,255,0.05)"
                 strokeWidth="1"
               />
             </pattern>
+
+            {/* Top-center rose/magenta lobe gradient */}
+            <linearGradient id="m-top-pink" x1="590" y1="0" x2="770" y2="300" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#d13b72" />
+              <stop offset="55%" stopColor="#9b2f76" />
+              <stop offset="100%" stopColor="#3f1a47" />
+            </linearGradient>
+
+            {/* Top-center periwinkle/violet lobe hugging white crescent */}
+            <linearGradient id="m-top-violet" x1="690" y1="0" x2="900" y2="340" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#c4b5fd" />
+              <stop offset="40%" stopColor="#8b5cf6" />
+              <stop offset="100%" stopColor="#5b21b6" />
+            </linearGradient>
+
+            {/* Bottom sweeping plum-to-pink wave seamlessly fading right */}
+            <linearGradient id="m-bottom-wave" x1="650" y1="880" x2="1400" y2="740" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#c9387a" stopOpacity="0.72" />
+              <stop offset="32%" stopColor="#7e22ce" stopOpacity="0.65" />
+              <stop offset="68%" stopColor="#a78bfa" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#ede9fe" stopOpacity="0" />
+            </linearGradient>
+
+            {/* Bottom-right pale lilac ambient glow */}
+            <linearGradient id="m-bottom-right" x1="900" y1="900" x2="1440" y2="620" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#a78bfa" stopOpacity="0.48" />
+              <stop offset="55%" stopColor="#c4b5fd" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#ede9fe" stopOpacity="0.1" />
+            </linearGradient>
+
+            {/* Soft white-lavender body behind the floating card */}
+            <linearGradient id="m-white-wave" x1="780" y1="80" x2="1120" y2="820" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#f9f7ff" />
+              <stop offset="58%" stopColor="#f2ecfe" />
+              <stop offset="100%" stopColor="#e8defb" />
+            </linearGradient>
           </defs>
 
-          {/* 1. Soft bottom-right flowing purple ambient wave */}
+          {/* 1. Bottom-right pale violet sweeping glow */}
           <path
-            d="M 600 900 C 860 760, 1140 770, 1440 600 L 1440 900 Z"
-            fill="url(#ntk-bottom-glow)"
+            d="M 880 900 C 1060 760, 1260 690, 1440 580 L 1440 900 Z"
+            fill="url(#m-bottom-right)"
           />
 
-          {/* 2. Dark obsidian base extending beneath the pink/violet ribbons */}
+          {/* 2. Dark obsidian background base (clipped well inside left half so it never pokes under the card) */}
           <path
-            d="M 0 0 L 820 0 L 940 900 L 0 900 Z"
-            fill="url(#ntk-obsidian)"
+            d="M 0 0 L 820 0 L 880 900 L 0 900 Z"
+            fill="url(#m-obsidian)"
           />
 
-          {/* 3. Vibrant pink-magenta sweeping ribbon (smooth top-to-bottom curve) */}
+          {/* 3. Top-center warm rose/magenta curved lobe (peeks at top between obsidian & violet) */}
           <path
-            d="M 555 0 L 720 0 C 660 155, 675 335, 735 510 C 790 670, 865 805, 965 900 L 775 900 C 725 785, 665 630, 620 465 C 575 295, 550 140, 555 0 Z"
-            fill="url(#ntk-ribbon-pink)"
+            d="M 580 0 L 820 0 C 790 120, 770 260, 785 400 L 660 400 C 640 240, 620 110, 580 0 Z"
+            fill="url(#m-top-pink)"
           />
 
-          {/* 4. Secondary soft violet ribbon seamlessly flanking the pink band */}
+          {/* 4. Top-center soft violet ribbon curving smoothly down-left behind the lavender wave */}
           <path
-            d="M 690 0 L 940 0 C 875 155, 795 325, 830 495 C 875 675, 975 805, 1185 900 L 905 900 C 815 780, 740 625, 700 455 C 660 285, 655 135, 690 0 Z"
-            fill="url(#ntk-ribbon-violet)"
+            d="M 685 0 L 960 0 L 920 900 L 720 900 C 670 720, 640 520, 665 320 C 685 170, 725 65, 760 0 Z"
+            fill="url(#m-top-violet)"
           />
 
-          {/* 5. Crisp smooth lavender-white crescent sweeping gracefully behind the white card */}
+          {/* 5. Dark obsidian sweeping left-to-bottom organic edge */}
           <path
-            d="M 885 0 L 1440 0 L 1440 725 C 1275 845, 1020 875, 880 730 C 745 590, 725 350, 790 165 C 818 85, 850 32, 885 0 Z"
-            fill="url(#ntk-lavender-crescent)"
+            d="M 0 0 L 598 0 C 625 90, 668 185, 725 275 C 825 435, 900 620, 945 900 L 0 900 Z"
+            fill="url(#m-obsidian)"
           />
 
-          {/* 6. Crisp high-contrast obsidian left diagonal panel */}
+          {/* 6. Grid pattern strictly inside obsidian hero */}
           <path
-            d="M 0 0 L 570 0 C 598 155, 635 315, 695 475 C 755 635, 815 775, 865 900 L 0 900 Z"
-            fill="url(#ntk-obsidian)"
+            d="M 0 0 L 598 0 C 625 90, 668 185, 725 275 C 825 435, 900 620, 945 900 L 0 900 Z"
+            fill="url(#m-grid)"
           />
 
-          {/* 7. Subtle architectural grid on obsidian hero only */}
+          {/* 7. Huge rounded white-lavender organic wave embracing the entire right floating card */}
           <path
-            d="M 0 0 L 570 0 C 598 155, 635 315, 695 475 C 755 635, 815 775, 865 900 L 0 900 Z"
-            fill="url(#ntk-grid)"
+            d="M 920 0 L 1440 0 L 1440 900 L 915 900 C 875 760, 815 540, 790 365 C 760 190, 775 75, 920 0 Z"
+            fill="url(#m-white-wave)"
           />
 
-          {/* 8. Continuous delicate pink-violet seam along the obsidian curve */}
+          {/* 8. Soft continuous pink-to-plum bottom mist wave sweeping smoothly right under the card */}
           <path
-            d="M 570 0 C 598 155, 635 315, 695 475 C 755 635, 815 775, 865 900"
-            stroke="#f472b6"
-            strokeWidth="1.25"
-            strokeOpacity="0.32"
-            fill="none"
+            d="M 620 900 C 760 805, 960 765, 1440 645 L 1440 900 Z"
+            fill="url(#m-bottom-wave)"
           />
         </svg>
       </div>
 
       {/* Left Brand Showcase Panel */}
-      <section className="relative z-10 flex flex-col justify-between bg-[#0f0f15] lg:bg-transparent px-7 py-9 sm:px-11 lg:w-[50%] xl:w-[52%] lg:px-14 lg:py-11 text-white">
+      <section className="relative z-10 flex flex-col justify-between bg-[#0f0f14] lg:bg-transparent px-7 py-8 sm:px-11 lg:w-[56%] xl:w-[56%] lg:px-12 xl:px-14 lg:py-10 text-white">
         {/* Top Logo Row */}
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <NeticksMark size="lg" className="h-14 -ml-2" />
-            <div className="leading-tight">
-              <p className="text-2xl font-extrabold tracking-[0.05em] text-white whitespace-nowrap">
+          <div className="flex items-center gap-1.5">
+            <NeticksMark size="lg" className="h-[52px] -ml-2.5" />
+            <div className="leading-[1.08]">
+              <p className="text-[26px] font-extrabold tracking-[0.04em] text-white whitespace-nowrap">
                 {BRAND.productName}
-                <sup className="ml-0.5 text-[11px] font-medium text-slate-300 align-super">®</sup>
+                <sup className="ml-0.5 text-[11px] font-semibold text-slate-200 align-super">®</sup>
               </p>
-              <p className="text-xs font-medium text-slate-300">
+              <p className="text-[12.5px] font-medium text-slate-200/90 mt-0.5">
                 {BRAND.attribution}
               </p>
             </div>
@@ -218,10 +224,10 @@ export default function LoginPage() {
         </div>
 
         {/* Hero Copy */}
-        <div className="my-10 lg:my-0 max-w-[490px] space-y-5">
+        <div className="my-10 lg:my-0 max-w-[540px] space-y-5">
           {/* Gradient-outlined badge */}
-          <div className="inline-flex rounded-full p-[1px] bg-gradient-to-r from-[#ff4b86]/75 via-[#c039e6]/75 to-[#7c3aed]/75">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#161221] px-4 py-1.5 text-xs font-medium text-slate-100">
+          <div className="inline-flex rounded-full p-[1px] bg-gradient-to-r from-[#ff4b86]/75 via-[#c039e6]/70 to-[#7c3aed]/75">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#17121f] px-4 py-1.5 text-[12.5px] font-medium text-slate-100">
               <Sparkles className="h-3.5 w-3.5 text-[#f472b6]" />
               {BRAND.subtitle}
             </div>
@@ -229,25 +235,25 @@ export default function LoginPage() {
 
           {/* Gradient Hero Heading */}
           <h1
-            className="text-4xl sm:text-5xl xl:text-[52px] font-bold tracking-tight leading-[1.08] bg-clip-text text-transparent"
+            className="text-4xl sm:text-5xl xl:text-[54px] font-bold tracking-tight leading-[1.06] bg-clip-text text-transparent"
             style={{
               backgroundImage:
-                "linear-gradient(95deg, #ff5492 0%, #e062d9 48%, #a78bfa 100%)",
+                "linear-gradient(95deg, #ff5492 0%, #e062d9 46%, #a78bfa 100%)",
             }}
           >
             {BRAND.tagline}
           </h1>
 
-          <p className="text-[14.5px] leading-relaxed text-slate-200/90 max-w-[450px]">
+          <p className="text-[15px] leading-relaxed text-slate-200/90 max-w-[495px]">
             Unify finance, sales, procurement, inventory, manufacturing, HR, projects,
             and customer support inside one fast, intuitive platform built for modern teams.
           </p>
 
           {/* Feature Checklist */}
-          <ul className="space-y-3 pt-2">
+          <ul className="space-y-3 pt-1.5">
             {HIGHLIGHTS.map(({ icon: Icon, label }) => (
-              <li key={label} className="flex items-center gap-3.5 text-sm text-slate-100">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-pink-400/50 bg-pink-500/[0.08] text-pink-300 shadow-[0_0_16px_-4px_rgba(236,72,153,0.45)]">
+              <li key={label} className="flex items-center gap-3.5 text-[14.5px] text-slate-100">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-pink-400/55 bg-pink-500/[0.08] text-pink-300 shadow-[0_0_16px_-4px_rgba(236,72,153,0.45)]">
                   <Icon className="h-4.5 w-4.5" />
                 </span>
                 <span>{label}</span>
@@ -256,7 +262,7 @@ export default function LoginPage() {
           </ul>
 
           {/* 3 Metric Cards */}
-          <div className="grid grid-cols-3 gap-3 pt-4 max-w-[430px]">
+          <div className="grid grid-cols-3 gap-3.5 pt-4 max-w-[540px]">
             {[
               { value: "11", label: "Business Modules" },
               { value: "75+", label: "Ready Views" },
@@ -264,12 +270,12 @@ export default function LoginPage() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-xl border border-pink-400/35 bg-[#15121d]/85 px-3.5 py-3.5 backdrop-blur-sm shadow-[0_8px_24px_-12px_rgba(236,72,153,0.35)]"
+                className="rounded-xl border border-pink-400/40 bg-[#14111c]/80 px-4 py-4 backdrop-blur-sm shadow-[0_8px_24px_-12px_rgba(236,72,153,0.35)]"
               >
-                <p className="text-xl sm:text-2xl font-bold tabular-nums text-white leading-none">
+                <p className="text-2xl font-bold tabular-nums text-white leading-none">
                   {stat.value}
                 </p>
-                <p className="mt-1.5 text-[11px] text-slate-300 truncate">
+                <p className="mt-1.5 text-xs text-slate-300 truncate">
                   {stat.label}
                 </p>
               </div>
@@ -277,16 +283,16 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Left Footer with gradient hairline */}
-        <div className="hidden lg:block max-w-[520px]">
+        {/* Left Footer with full gradient hairline */}
+        <div className="hidden lg:block max-w-[700px]">
           <div
-            className="mb-4 h-px w-full opacity-70"
+            className="mb-4 h-px w-full opacity-75"
             style={{
               background:
-                "linear-gradient(90deg, #ff4b86 0%, #c039e6 55%, rgba(124,58,237,0.12) 100%)",
+                "linear-gradient(90deg, #ff4b86 0%, #c039e6 55%, rgba(168,85,247,0.3) 100%)",
             }}
           />
-          <div className="flex items-center justify-between text-xs text-slate-300">
+          <div className="flex items-center justify-between text-[13px] text-slate-300">
             <span>
               A product by <strong className="text-white font-semibold">CyberBuds</strong>
             </span>
@@ -303,23 +309,23 @@ export default function LoginPage() {
         </div>
       </section>
 
-      {/* Right Floating Sign-In Card */}
-      <section className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 py-10 sm:px-10 lg:w-[50%] xl:w-[48%]">
+      {/* Right Floating Sign-In Card — wider & anchored right like mockup */}
+      <section className="relative z-10 flex flex-1 flex-col items-center lg:items-end justify-center px-5 py-10 sm:px-10 lg:pr-10 xl:pr-12 lg:pl-2 lg:w-[44%] xl:w-[44%]">
         {/* Top-Right Website Pill */}
         <a
           href={BRAND.websiteUrl}
           target="_blank"
           rel="noreferrer"
-          className="hidden lg:inline-flex absolute right-8 top-7 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-sm transition-colors hover:border-purple-300 hover:text-purple-700"
+          className="hidden lg:inline-flex absolute right-8 xl:right-12 top-8 items-center gap-1.5 rounded-full border border-slate-200/90 bg-white/95 px-4 py-1.5 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-sm transition-colors hover:border-purple-300 hover:text-purple-700"
         >
           <Globe className="h-3.5 w-3.5 text-slate-500" />
           {BRAND.website}
         </a>
 
         {/* Floating White Card */}
-        <div className="w-full max-w-[430px] rounded-[28px] border border-white bg-white p-8 sm:p-10 shadow-[0_30px_70px_-20px_rgba(91,33,182,0.2)] animate-page-in">
+        <div className="w-full max-w-[500px] lg:mt-14 rounded-[28px] border border-white bg-white px-8 py-9 sm:px-12 sm:py-11 shadow-[0_32px_80px_-24px_rgba(91,33,182,0.18)] animate-page-in">
           <div className="space-y-1.5">
-            <h2 className="text-3xl font-bold tracking-tight text-slate-950">
+            <h2 className="text-3xl sm:text-[34px] font-bold tracking-tight text-slate-950">
               Welcome back
             </h2>
             <p className="text-sm text-slate-500">
@@ -327,7 +333,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
             <div>
               <label
                 htmlFor="login-email"
@@ -345,7 +351,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  className="h-11.5 w-full rounded-xl border border-slate-200 bg-white pl-10.5 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-purple-500 focus:outline-none focus:ring-3 focus:ring-purple-500/15"
+                  className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-purple-500 focus:outline-none focus:ring-3 focus:ring-purple-500/15"
                 />
               </div>
             </div>
@@ -382,7 +388,7 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="h-11.5 w-full rounded-xl border border-slate-200 bg-white pl-10.5 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-purple-500 focus:outline-none focus:ring-3 focus:ring-purple-500/15"
+                  className="h-12 w-full rounded-xl border border-slate-200 bg-white pl-11 pr-11 text-sm text-slate-900 placeholder:text-slate-400 transition-all focus:border-purple-500 focus:outline-none focus:ring-3 focus:ring-purple-500/15"
                 />
                 <button
                   type="button"
@@ -421,7 +427,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading || demoLoading}
-              className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl text-sm font-semibold text-white shadow-[0_12px_28px_-10px_rgba(192,38,211,0.65)] transition-all hover:brightness-105 hover:shadow-[0_16px_32px_-10px_rgba(192,38,211,0.8)] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+              className="mt-2 inline-flex h-12.5 w-full items-center justify-center gap-2 rounded-xl text-[15px] font-semibold text-white shadow-[0_12px_28px_-10px_rgba(192,38,211,0.65)] transition-all hover:brightness-105 hover:shadow-[0_16px_32px_-10px_rgba(192,38,211,0.8)] active:scale-[0.99] disabled:opacity-60 cursor-pointer"
               style={{
                 background:
                   "linear-gradient(90deg, #ee3a7d 0%, #a833c7 52%, #6b21a8 100%)",
@@ -433,7 +439,7 @@ export default function LoginPage() {
           </form>
 
           {/* Divider */}
-          <div className="my-5 flex items-center gap-3">
+          <div className="my-6 flex items-center gap-3">
             <div className="h-px flex-1 bg-slate-200" />
             <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
               OR
@@ -446,14 +452,14 @@ export default function LoginPage() {
             type="button"
             disabled={loading || demoLoading}
             onClick={() => void performSignIn("admin@neticks.in", "demo-password", true)}
-            className="inline-flex h-11.5 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-purple-300 hover:bg-purple-50/50 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-800 shadow-xs transition-all hover:border-purple-300 hover:bg-purple-50/50 active:scale-[0.99] disabled:opacity-60 cursor-pointer"
           >
             <Sparkles className="h-4 w-4 text-[#d946ef]" />
             <span>{demoLoading ? "Launching demo..." : "Explore Demo Workspace"}</span>
           </button>
 
           {/* Card Footer */}
-          <p className="mt-7 text-center text-[11px] text-slate-500">
+          <p className="mt-8 text-center text-xs text-slate-500">
             © {new Date().getFullYear()}{" "}
             <strong className="font-bold text-slate-800">{BRAND.productName}</strong>
             {" • "}
