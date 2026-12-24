@@ -262,7 +262,7 @@ export function Topbar({
             >
               {getInitials(user.fullName)}
             </span>
-            <span className="hidden xl:block text-left leading-tight">
+            <span className="hidden xl:block text-left leading-tight whitespace-nowrap">
               <span className="block text-xs font-medium text-[var(--foreground)]">
                 {user.fullName}
               </span>

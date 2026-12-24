@@ -353,7 +353,7 @@ export function DashboardView() {
               className="flex items-center justify-between rounded-lg border border-[var(--border)] p-3 hover:bg-[var(--surface-muted)]/50 transition-colors"
             >
               <div className="flex items-center gap-2.5">
-                <Users className="h-4 w-4 text-indigo-500" />
+                <Users className="h-4 w-4 text-[#ee3a7d]" />
                 <div className="text-xs">
                   <p className="font-medium">Leave Approvals</p>
                   <p className="text-[var(--muted)]">Awaiting manager review</p>

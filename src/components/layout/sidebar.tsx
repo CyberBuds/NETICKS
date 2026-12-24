@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { ERP_NAV_ITEMS, NAV_GROUPS, findNavMatch } from "./nav-config";
 import { NeticksMark, NeticksWordmark } from "@/components/shared/neticks-logo";
 import { BRAND } from "@/lib/brand";
@@ -12,12 +12,11 @@ import { cn } from "@/lib/utils";
 
 export function Sidebar({
   collapsed,
-  onToggleCollapse,
   mobileOpen,
   onCloseMobile,
 }: {
   collapsed: boolean;
-  onToggleCollapse: () => void;
+  onToggleCollapse?: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }) {
@@ -44,23 +43,6 @@ export function Sidebar({
 
     return (
       <div className="relative flex h-full flex-col bg-[var(--surface)] border-r border-[var(--border)]">
-        {/* Desktop Floating Edge Toggle Button */}
-        {!isMobile && (
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="absolute -right-3 top-[18px] z-40 flex h-6 w-6 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--muted)] shadow-sm transition-all duration-150 hover:scale-105 hover:border-[var(--primary)] hover:text-[var(--primary)] cursor-pointer"
-          >
-            {isCollapsed ? (
-              <ChevronRight className="h-3.5 w-3.5" />
-            ) : (
-              <ChevronLeft className="h-3.5 w-3.5" />
-            )}
-          </button>
-        )}
-
         {/* Brand Header */}
         <div
           className={cn(
