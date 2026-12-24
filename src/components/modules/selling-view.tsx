@@ -42,7 +42,7 @@ export function SellingView() {
       render: (r) => (
         <div className="flex items-center gap-2 min-w-[90px]">
           <div className="h-1.5 w-14 rounded-full bg-[var(--surface-muted)] overflow-hidden">
-            <div className="h-full bg-blue-600 rounded-full" style={{ width: `${r.percentDelivered}%` }} />
+            <div className="h-full bg-gradient-to-r from-[#ee3a7d] via-[#a833c7] to-[#6b21a8] rounded-full" style={{ width: `${r.percentDelivered}%` }} />
           </div>
           <span className="tabular-nums text-[11px]">{r.percentDelivered}%</span>
         </div>

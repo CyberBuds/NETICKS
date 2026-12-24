@@ -135,7 +135,7 @@ export function DashboardView() {
             </div>
             <div className="flex items-center gap-3 text-xs text-[var(--muted)]">
               <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-blue-600" />
+                <span className="h-2 w-2 rounded-full bg-[#a833c7]" />
                 Revenue
               </span>
               <span className="flex items-center gap-1.5">
@@ -152,8 +152,8 @@ export function DashboardView() {
               >
                 <defs>
                   <linearGradient id="revFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#1d4ed8" stopOpacity={0.25} />
-                    <stop offset="95%" stopColor="#1d4ed8" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#a833c7" stopOpacity={0.28} />
+                    <stop offset="95%" stopColor="#ee3a7d" stopOpacity={0} />
                   </linearGradient>
                   <linearGradient id="expFill" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="5%" stopColor="#94a3b8" stopOpacity={0.2} />
@@ -186,7 +186,7 @@ export function DashboardView() {
                   type="monotone"
                   dataKey="revenue"
                   name="Revenue"
-                  stroke="#1d4ed8"
+                  stroke="#a833c7"
                   strokeWidth={2}
                   fill="url(#revFill)"
                 />
@@ -340,7 +340,7 @@ export function DashboardView() {
               className="flex items-center justify-between rounded-lg border border-[var(--border)] p-3 hover:bg-[var(--surface-muted)]/50 transition-colors"
             >
               <div className="flex items-center gap-2.5">
-                <Factory className="h-4 w-4 text-blue-500" />
+                <Factory className="h-4 w-4 text-[#a833c7]" />
                 <div className="text-xs">
                   <p className="font-medium">Active Work Orders</p>
                   <p className="text-[var(--muted)]">Currently running on floor</p>

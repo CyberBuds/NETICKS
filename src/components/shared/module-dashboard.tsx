@@ -72,12 +72,12 @@ export interface RecentRow {
 }
 
 const CHART_PALETTE = [
-  "#1d4ed8",
-  "#0ea5e9",
-  "#10b981",
+  "#a833c7",
+  "#ee3a7d",
+  "#6b21a8",
   "#f59e0b",
-  "#6366f1",
-  "#ec4899",
+  "#10b981",
+  "#c084fc",
 ];
 
 function formatTooltipVal(val: number, fmt?: ModuleChartConfig["format"]): string {
@@ -89,7 +89,7 @@ function formatTooltipVal(val: number, fmt?: ModuleChartConfig["format"]): strin
 
 function DashboardChartCard({ config }: { config: ModuleChartConfig }) {
   const fmt = config.format ?? "number";
-  const primaryColor = config.primaryColor ?? "#1d4ed8";
+  const primaryColor = config.primaryColor ?? "#a833c7";
   const secondaryColor = config.secondaryColor ?? "#94a3b8";
 
   return (

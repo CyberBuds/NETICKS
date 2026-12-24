@@ -39,7 +39,7 @@ export function ProjectsView() {
       render: (r) => (
         <div className="flex items-center gap-2">
           <div className="h-1.5 w-16 rounded-full bg-[var(--surface-muted)] overflow-hidden">
-            <div className="h-full bg-blue-600 rounded-full" style={{ width: `${r.progress}%` }} />
+            <div className="h-full bg-gradient-to-r from-[#ee3a7d] via-[#a833c7] to-[#6b21a8] rounded-full" style={{ width: `${r.progress}%` }} />
           </div>
           <span className="tabular-nums text-[11px]">{r.progress}%</span>
         </div>

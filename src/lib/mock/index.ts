@@ -93,8 +93,8 @@ export const MONTHLY_REVENUE_SERIES = [
 ];
 
 export const REVENUE_BY_MODULE_MIX = [
-  { name: "Actuators", value: 38, color: "#1d4ed8" },
-  { name: "Servo Housings", value: 29, color: "#0ea5e9" },
-  { name: "Controllers", value: 18, color: "#10b981" },
+  { name: "Actuators", value: 38, color: "#a833c7" },
+  { name: "Servo Housings", value: 29, color: "#ee3a7d" },
+  { name: "Controllers", value: 18, color: "#6b21a8" },
   { name: "Service & SLA", value: 15, color: "#f59e0b" },
 ];

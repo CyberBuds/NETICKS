@@ -256,7 +256,10 @@ export function Topbar({
             onClick={() => setUserOpen((o) => !o)}
             className="flex items-center gap-2 rounded-lg p-1 pr-2 hover:bg-[var(--surface-muted)] cursor-pointer"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--primary)] text-[11px] font-semibold text-white">
+            <span
+              className="flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-semibold text-white shadow-xs"
+              style={{ background: "var(--primary-gradient)" }}
+            >
               {getInitials(user.fullName)}
             </span>
             <span className="hidden xl:block text-left leading-tight">

@@ -50,7 +50,10 @@ export function RouteProgress() {
       aria-hidden="true"
       className="fixed inset-x-0 top-0 z-[70] h-[2.5px] overflow-hidden bg-[var(--primary)]/15 pointer-events-none no-print"
     >
-      <div className="h-full w-1/3 bg-[var(--primary)] animate-route-progress rounded-r-full" />
+      <div
+        className="h-full w-1/3 animate-route-progress rounded-r-full"
+        style={{ background: "var(--primary-gradient)" }}
+      />
     </div>
   );
 }

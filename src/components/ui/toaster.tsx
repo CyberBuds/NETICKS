@@ -9,7 +9,7 @@ const variantStyles: Record<ToastVariant, string> = {
   success: "border-emerald-200 dark:border-emerald-800/80",
   error: "border-rose-200 dark:border-rose-800/80",
   warning: "border-amber-200 dark:border-amber-800/80",
-  info: "border-blue-200 dark:border-blue-800/80",
+  info: "border-fuchsia-200 dark:border-fuchsia-800/80",
 };
 
 function ToastIcon({ variant }: { variant: ToastVariant }) {
@@ -19,7 +19,7 @@ function ToastIcon({ variant }: { variant: ToastVariant }) {
     return <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />;
   if (variant === "warning")
     return <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />;
-  return <Info className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" />;
+  return <Info className="h-4 w-4 shrink-0 text-[#a833c7] dark:text-fuchsia-400" />;
 }
 
 export function Toaster() {

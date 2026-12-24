@@ -13,11 +13,11 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)] border border-transparent shadow-xs",
+    "bg-[image:var(--primary-gradient)] text-[var(--primary-foreground)] hover:brightness-105 border border-transparent shadow-[0_6px_18px_-6px_rgba(168,51,199,0.55)] hover:shadow-[0_8px_22px_-6px_rgba(168,51,199,0.7)] active:scale-[0.99]",
   secondary:
     "bg-[var(--surface-muted)] text-[var(--foreground)] hover:bg-[var(--border)] border border-transparent",
   outline:
-    "bg-[var(--surface)] text-[var(--foreground)] border border-[var(--border-strong)] hover:bg-[var(--surface-muted)]",
+    "bg-[var(--surface)] text-[var(--foreground)] border border-[var(--border-strong)] hover:bg-[var(--surface-muted)] hover:border-[var(--primary)]/50",
   ghost:
     "bg-transparent text-[var(--foreground)] hover:bg-[var(--surface-muted)] border border-transparent",
   danger:

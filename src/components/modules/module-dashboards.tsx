@@ -94,7 +94,7 @@ export function AccountingDashboard() {
           data: cashFlowSeries,
           primaryKey: "inflow",
           primaryLabel: "Inflow",
-          primaryColor: "#1d4ed8",
+          primaryColor: "#a833c7",
           secondaryKey: "outflow",
           secondaryLabel: "Outflow",
           secondaryColor: "#cbd5e1",
@@ -256,7 +256,7 @@ export function BuyingDashboard() {
           description: "Purchase order value allocated per key vendor",
           type: "horizontal-bar",
           data: spendBySupplier,
-          primaryColor: "#1d4ed8",
+          primaryColor: "#a833c7",
           format: "currency",
         },
         {
@@ -421,7 +421,7 @@ export function ManufacturingDashboard() {
           data: bomChart,
           primaryKey: "material",
           primaryLabel: "Material Cost",
-          primaryColor: "#1d4ed8",
+          primaryColor: "#a833c7",
           secondaryKey: "operating",
           secondaryLabel: "Operating Cost",
           secondaryColor: "#0ea5e9",
@@ -494,7 +494,7 @@ export function AssetsDashboard() {
           primaryColor: "#94a3b8",
           secondaryKey: "book",
           secondaryLabel: "Book Value",
-          secondaryColor: "#1d4ed8",
+          secondaryColor: "#a833c7",
           format: "currency",
         },
         {
@@ -566,7 +566,7 @@ export function HrDashboard() {
           description: "Staff distribution across company units",
           type: "bar",
           data: deptChart,
-          primaryColor: "#1d4ed8",
+          primaryColor: "#a833c7",
           format: "number",
         },
         {
@@ -647,7 +647,7 @@ export function ProjectsDashboard() {
           primaryColor: "#cbd5e1",
           secondaryKey: "spent",
           secondaryLabel: "Spent",
-          secondaryColor: "#1d4ed8",
+          secondaryColor: "#a833c7",
           format: "currency",
         },
         {
@@ -790,7 +790,7 @@ export function SetupDashboard() {
           description: "Number of granted actions (out of 5) per role",
           type: "bar",
           data: roleChart,
-          primaryColor: "#1d4ed8",
+          primaryColor: "#a833c7",
           format: "number",
         },
         {

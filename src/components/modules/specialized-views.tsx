@@ -68,7 +68,7 @@ export function DashboardAnalyticsView() {
                 <XAxis dataKey="month" tick={{ fill: "var(--muted)", fontSize: 11 }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: "var(--muted)", fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `$${Math.round(v / 1000)}k`} />
                 <Tooltip formatter={(v: number) => formatCurrency(v)} contentStyle={{ background: "var(--surface)", borderColor: "var(--border)", borderRadius: 8, fontSize: 12 }} />
-                <Bar dataKey="profit" name="Net Profit" fill="#1d4ed8" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="profit" name="Net Profit" fill="#a833c7" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -287,7 +287,7 @@ export function StockWarehousesView() {
                   <span className="font-semibold tabular-nums">{wh.capacityPct}%</span>
                 </div>
                 <div className="h-2 rounded-full bg-[var(--surface-muted)] overflow-hidden">
-                  <div className={`h-full rounded-full ${wh.capacityPct > 80 ? "bg-amber-500" : "bg-blue-600"}`} style={{ width: `${wh.capacityPct}%` }} />
+                  <div className={`h-full rounded-full ${wh.capacityPct > 80 ? "bg-amber-500" : "bg-gradient-to-r from-[#ee3a7d] via-[#a833c7] to-[#6b21a8]"}`} style={{ width: `${wh.capacityPct}%` }} />
                 </div>
               </div>
               <div className="flex items-center justify-between pt-2 border-t border-[var(--border)] text-xs">

@@ -30,7 +30,7 @@ interface ReportSummaryRow {
   status: string;
 }
 
-const COLORS = ["#1d4ed8", "#0ea5e9", "#10b981", "#f59e0b", "#6366f1", "#ec4899"];
+const COLORS = ["#a833c7", "#ee3a7d", "#6b21a8", "#f59e0b", "#10b981", "#ec4899"];
 
 export function ModuleReportView({ module }: { module: string }) {
   const { db, extended } = useErp();
@@ -351,9 +351,9 @@ export function ModuleReportView({ module }: { module: string }) {
                 />
                 <Tooltip formatter={(v: number) => fmt(v)} contentStyle={{ background: "var(--surface)", borderColor: "var(--border)", borderRadius: 8, fontSize: 12 }} />
                 {cfg.secondaryLabel && <Legend wrapperStyle={{ fontSize: 11 }} />}
-                <Bar dataKey="primary" name={cfg.primaryLabel} fill="#1d4ed8" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="primary" name={cfg.primaryLabel} fill="#a833c7" radius={[5, 5, 0, 0]} />
                 {cfg.secondaryLabel && (
-                  <Bar dataKey="secondary" name={cfg.secondaryLabel} fill="#0ea5e9" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="secondary" name={cfg.secondaryLabel} fill="#ee3a7d" radius={[5, 5, 0, 0]} />
                 )}
               </BarChart>
             </ResponsiveContainer>

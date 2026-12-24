@@ -186,7 +186,7 @@ export function StockView() {
                   </div>
                   <div className="h-2 rounded-full bg-[var(--surface-muted)] overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${wh.capacityPct > 80 ? "bg-amber-500" : "bg-blue-600"}`}
+                      className={`h-full rounded-full ${wh.capacityPct > 80 ? "bg-amber-500" : "bg-gradient-to-r from-[#ee3a7d] via-[#a833c7] to-[#6b21a8]"}`}
                       style={{ width: `${wh.capacityPct}%` }}
                     />
                   </div>
