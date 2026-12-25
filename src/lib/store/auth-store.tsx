@@ -4,7 +4,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import type { AuthMode, ErpUser } from "@/lib/types/erp";
 import { DEMO_ADMIN_USER } from "@/lib/auth/session";
 
-const AUTH_STORAGE_KEY = "neticks_erp_auth_state_v2";
+const AUTH_STORAGE_KEY = "neticks_erp_auth_state_v3";
 
 interface AuthState {
   user: ErpUser;
@@ -12,12 +12,14 @@ interface AuthState {
   siteUrl: string;
   apiKeyPreview?: string;
   isAuthenticated: boolean;
+  authChecked: boolean;
 }
 
 interface LoginSessionInput {
   email: string;
   password: string;
   siteUrl?: string;
+  guestDemo?: boolean;
 }
 
 interface LoginApiKeyInput {
@@ -37,7 +39,8 @@ const DEFAULT_AUTH: AuthState = {
   user: DEMO_ADMIN_USER,
   authMode: "session",
   siteUrl: "https://app.neticks.in",
-  isAuthenticated: true,
+  isAuthenticated: false,
+  authChecked: false,
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -49,27 +52,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const saved = window.localStorage.getItem(AUTH_STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved) as AuthState;
-        if (parsed?.user?.email) {
-          setState(parsed);
+        const parsed = JSON.parse(saved) as Partial<AuthState>;
+        if (parsed?.user?.email && parsed.isAuthenticated) {
+          setState({
+            ...DEFAULT_AUTH,
+            ...parsed,
+            isAuthenticated: true,
+            authChecked: true,
+          });
+          return;
         }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    setState((prev) => ({ ...prev, authChecked: true }));
+  }, []);
+
+  const persist = useCallback((next: AuthState) => {
+    const withChecked = { ...next, authChecked: true };
+    setState(withChecked);
+    try {
+      if (withChecked.isAuthenticated) {
+        window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(withChecked));
+      } else {
+        window.localStorage.removeItem(AUTH_STORAGE_KEY);
       }
     } catch {
       // Ignore storage errors
     }
   }, []);
 
-  const persist = useCallback((next: AuthState) => {
-    setState(next);
-    try {
-      window.localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
-
   const loginWithSession = useCallback(
-    async ({ email, password, siteUrl }: LoginSessionInput) => {
+    async ({ email, password, siteUrl, guestDemo }: LoginSessionInput) => {
       try {
         const res = await fetch("/api/auth/login", {
           method: "POST",
@@ -79,6 +94,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             email,
             password,
             siteUrl: siteUrl || state.siteUrl,
+            guestDemo: Boolean(guestDemo),
           }),
         });
         const data = await res.json();
@@ -90,6 +106,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           authMode: "session",
           siteUrl: data.siteUrl || siteUrl || state.siteUrl,
           isAuthenticated: true,
+          authChecked: true,
         });
         return { ok: true };
       } catch (err) {
@@ -122,6 +139,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           siteUrl: data.siteUrl || siteUrl,
           apiKeyPreview: data.apiKeyPreview,
           isAuthenticated: true,
+          authChecked: true,
         });
         return { ok: true };
       } catch (err) {
@@ -140,6 +158,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     persist({
       ...DEFAULT_AUTH,
       isAuthenticated: false,
+      authChecked: true,
     });
   }, [persist]);
 
@@ -150,6 +169,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         authMode: "session",
         isAuthenticated: true,
+        authChecked: true,
       });
     },
     [persist, state]

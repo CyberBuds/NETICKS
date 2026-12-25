@@ -134,18 +134,27 @@ export async function POST(req: Request) {
       return response;
     }
 
-    // Mock prototype mode
+    // Mock / Demo mode credential validation
     if (input.mode === "session") {
+      const demoEmail = process.env.DEMO_USER_EMAIL || "admin@neticks.in";
+      const demoPassword = process.env.DEMO_USER_PASSWORD || "Neticks@2026";
+      const isGuestDemo = body?.guestDemo === true;
+
+      if (
+        !isGuestDemo &&
+        (input.email.trim().toLowerCase() !== demoEmail.toLowerCase() ||
+          input.password !== demoPassword)
+      ) {
+        return NextResponse.json(
+          { error: "Invalid email or password. Please try again." },
+          { status: 401 }
+        );
+      }
+
       const user = {
         ...DEMO_ADMIN_USER,
-        email: input.email,
-        fullName:
-          input.email.toLowerCase().includes("admin")
-            ? DEMO_ADMIN_USER.fullName
-            : input.email
-                .split("@")[0]
-                .replace(/[._-]+/g, " ")
-                .replace(/\b\w/g, (c) => c.toUpperCase()),
+        email: isGuestDemo ? demoEmail : input.email.trim(),
+        fullName: DEMO_ADMIN_USER.fullName,
         authMode: "session" as const,
       };
       const response = NextResponse.json({

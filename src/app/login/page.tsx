@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   BarChart3,
-  Check,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -31,10 +30,9 @@ export default function LoginPage() {
   const { loginWithSession } = useAuth();
   const { toast } = useToast();
 
-  const [email, setEmail] = useState("admin@neticks.in");
-  const [password, setPassword] = useState("••••••••");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [remember, setRemember] = useState(true);
   const [loading, setLoading] = useState(false);
   const [demoLoading, setDemoLoading] = useState(false);
 
@@ -44,7 +42,8 @@ export default function LoginPage() {
 
     const res = await loginWithSession({
       email: userEmail,
-      password: userPassword || "demo-password",
+      password: userPassword,
+      guestDemo: isDemo,
     });
 
     if (isDemo) setDemoLoading(false);
@@ -333,7 +332,7 @@ export default function LoginPage() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-5 xl:mt-7 space-y-3.5 xl:space-y-4">
+          <form onSubmit={handleSubmit} autoComplete="off" className="mt-5 xl:mt-7 space-y-3.5 xl:space-y-4">
             <div>
               <label
                 htmlFor="login-email"
@@ -345,9 +344,10 @@ export default function LoginPage() {
                 <Mail className="pointer-events-none absolute left-3.5 top-3 xl:top-3.5 h-4 w-4 xl:h-4.5 xl:w-4.5 text-slate-400" />
                 <input
                   id="login-email"
+                  name="ntk_email"
                   type="email"
-                  autoComplete="email"
-                  placeholder="name@company.com"
+                  autoComplete="off"
+                  placeholder="Enter your work email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -368,8 +368,8 @@ export default function LoginPage() {
                   type="button"
                   onClick={() =>
                     toast({
-                      title: "Demo Account Ready",
-                      description: "Click 'Explore Demo Workspace' below to sign in instantly.",
+                      title: "Need access?",
+                      description: "Contact your workspace administrator or use Explore Demo Workspace.",
                       variant: "info",
                     })
                   }
@@ -382,8 +382,9 @@ export default function LoginPage() {
                 <Lock className="pointer-events-none absolute left-3.5 top-3 xl:top-3.5 h-4 w-4 xl:h-4.5 xl:w-4.5 text-slate-400" />
                 <input
                   id="login-password"
+                  name="ntk_password"
                   type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
+                  autoComplete="new-password"
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -404,24 +405,6 @@ export default function LoginPage() {
                 </button>
               </div>
             </div>
-
-            {/* Custom pink-purple gradient checkbox */}
-            <label className="flex items-center gap-2.5 pt-0.5 text-xs font-medium text-slate-600 cursor-pointer select-none">
-              <button
-                type="button"
-                role="checkbox"
-                aria-checked={remember}
-                onClick={() => setRemember((r) => !r)}
-                className={`flex h-4.5 w-4.5 items-center justify-center rounded-md transition-all cursor-pointer ${
-                  remember
-                    ? "bg-gradient-to-br from-[#ef3b7d] to-[#9333ea] text-white shadow-xs"
-                    : "border border-slate-300 bg-white"
-                }`}
-              >
-                {remember && <Check className="h-3 w-3 stroke-[3]" />}
-              </button>
-              <span>Keep me signed in on this device</span>
-            </label>
 
             {/* Primary Gradient Sign In Button */}
             <button

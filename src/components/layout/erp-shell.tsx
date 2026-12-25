@@ -1,23 +1,33 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
 import { CommandPalette } from "./command-palette";
 import { RouteProgress } from "./route-progress";
 import { PageSkeleton } from "@/components/ui/skeleton";
 import { useErp } from "@/lib/store/erp-store";
+import { useAuth } from "@/lib/store/auth-store";
 import { BRAND } from "@/lib/brand";
 
 const SIDEBAR_STORAGE_KEY = "neticks_sidebar_collapsed";
 
 export function ErpShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const { hydrated } = useErp();
+  const { isAuthenticated, authChecked } = useAuth();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  // Redirect unauthenticated users to /login (default entry point)
+  useEffect(() => {
+    if (authChecked && !isAuthenticated) {
+      router.replace("/login");
+    }
+  }, [authChecked, isAuthenticated, router]);
 
   // Restore saved sidebar preference
   useEffect(() => {
@@ -55,6 +65,14 @@ export function ErpShell({ children }: { children: React.ReactNode }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  if (!authChecked || !isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-[var(--background)] p-6">
+        <PageSkeleton />
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-[var(--background)]">
