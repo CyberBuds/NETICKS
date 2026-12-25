@@ -1,6 +1,6 @@
 # NETICKS — Every Business. One System.
 
-**Intelligent Enterprise Management Platform** — *A product by CyberBuds* ([www.neticks.in](https://www.neticks.in))
+**Intelligent Enterprise Management Platform** — *A product by Citrine Technologies* ([www.neticks.in](https://www.neticks.in))
 
 Built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS v4**, **Lucide Icons**, and **Recharts**.
 

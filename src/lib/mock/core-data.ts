@@ -22,7 +22,7 @@ import type {
 } from "@/lib/types/erp";
 
 export const initialCompany: CompanyConfig = {
-  name: "NETICKS (CyberBuds)",
+  name: "NETICKS (Citrine Technologies)",
   abbr: "NTK",
   defaultCurrency: "USD",
   country: "United States",

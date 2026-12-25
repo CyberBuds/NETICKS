@@ -1,5 +1,5 @@
 /**
- * Extended seed datasets for every submenu page across all 11 CyberBuds ERP modules.
+ * Extended seed datasets for every submenu page across all 11 NETICKS modules.
  * Stored separately so initial-core and ops datasets stay clean and modular.
  */
 

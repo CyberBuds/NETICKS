@@ -85,7 +85,7 @@ export function RecordDrawer({
         <div>
           <NeticksFullLogo className="mb-2 h-8 dark:rounded-md dark:bg-white dark:px-2 dark:py-0.5" />
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
-            {companyName || "NETICKS — A product by CyberBuds"}
+            {companyName || "NETICKS — A product by Citrine Technologies"}
           </p>
           <h3 className="mt-1 text-lg font-semibold text-[var(--foreground)]">{docType}</h3>
           <p className="font-mono text-xs text-[var(--muted)]">{docId}</p>

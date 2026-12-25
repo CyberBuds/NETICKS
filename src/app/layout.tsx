@@ -16,7 +16,7 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: "NETICKS — Every Business. One System.",
   description:
-    "Intelligent Enterprise Management Platform — A product by CyberBuds (www.neticks.in).",
+    "Intelligent Enterprise Management Platform — A product by Citrine Technologies (www.neticks.in).",
 };
 
 export default function RootLayout({

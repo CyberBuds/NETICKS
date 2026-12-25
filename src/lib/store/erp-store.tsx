@@ -5,8 +5,8 @@ import { INITIAL_ERP_DATA } from "@/lib/mock";
 import { EXTENDED_DATA, type ExtendedRow } from "@/lib/mock/extended-data";
 import type { CompanyConfig, ErpDatabase, FrappeConnectionConfig } from "@/lib/types/erp";
 
-const STORAGE_KEY = "neticks_erp_database_v3";
-const EXT_STORAGE_KEY = "neticks_erp_extended_v3";
+const STORAGE_KEY = "neticks_erp_database_v4";
+const EXT_STORAGE_KEY = "neticks_erp_extended_v4";
 
 export type ArrayCollectionKey = {
   [K in keyof ErpDatabase]: ErpDatabase[K] extends Array<{ id: string }> ? K : never;

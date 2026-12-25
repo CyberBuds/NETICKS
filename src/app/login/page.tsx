@@ -294,7 +294,7 @@ export default function LoginPage() {
           />
           <div className="flex items-center justify-between text-[12.5px] text-slate-300">
             <span>
-              A product by <strong className="text-white font-semibold">CyberBuds</strong>
+              A product by <strong className="text-white font-semibold">Citrine Technologies</strong>
             </span>
             <a
               href={BRAND.websiteUrl}
